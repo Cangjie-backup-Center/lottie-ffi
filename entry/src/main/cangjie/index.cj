@@ -103,26 +103,39 @@ class EntryView {
                                 }
                         }
 
+                        Row(5) {
+                            Button('API列表')
+                                .width(90.percent)
+                                .height(50)
+                                .shape(ShapeType.Normal)
+                                .onClick {
+                                    =>
+                                    // API列表页面api_list.cj
+                                    Router.push(url: "ApiList")
+                                }
+                                        }
+
                     }.width(100.percent)
                 }
             }.width(100.percent).height(90.percent).scrollBar(BarState.Off)
 
-            //Button('API列表')
-            //    .width(90.percent)
-            //    .height(50)
-            //    .shape(ShapeType.Normal)
-            //    .onClick {
-            //        =>
-            //        // API列表页面api_list.cj
-            //        Router.push(url: "ApiList")
-            //    }
+            Button('API列表')
+                .width(90.percent)
+                .height(50)
+                .shape(ShapeType.Normal)
+                .onClick {
+                    =>
+                    // API列表页面api_list.cj
+                    Router.push(url: "ApiList")
+                }
         }.width(100.percent).height(100.percent).padding(top: 20, left: 10, right: 10)
     }
 
-    //protected func aboutToAppear(): Unit {
-    //    let buffer: Array<UInt8> = loadPath(fileName, globalAbilityContext)
-    //    this.animationData = String.fromUtf8(buffer)
-    //    Hilog.error(0, "lipei", "begin---------------this.animationData.size = ${this.animationData.size}")
-    //}
+    protected func aboutToAppear(): Unit {
+        //let buffer: Array<UInt8> = loadPath(fileName, globalAbilityContext)
+        //this.animationData = String.fromUtf8(buffer)
+        //Hilog.error(0, "lipei", "begin---------------this.animationData.size = ${this.animationData.size}")
+        Hilog.error(0, "[性能数据]", "[性能数据]-----[首页圣诞老人]-[begin]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
+    }
 
 }

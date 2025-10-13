@@ -538,11 +538,24 @@ void LottieHandler::ConfigureFrameRate()
 
 bool LottieHandler::InitHandleData(void)
 {
+    // 获取当前时间点
+    auto now = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[json文件解析成对象]-[开始]-times = %{public}lld", seconds.count());
+    
     // 加载动画数据
     bool isLoadSuccess = LoadAnimationData();
     if (!isLoadSuccess) {
         return false;
     }
+    
+    
+    // 获取当前时间点
+    auto now2 = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds2 = std::chrono::duration_cast<std::chrono::nanoseconds>(now2.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[json文件解析成对象]-[结束]-times = %{public}lld", seconds2.count());
 
     // 初始化动画参数
     if (!InitializeAnimationParameters()) {

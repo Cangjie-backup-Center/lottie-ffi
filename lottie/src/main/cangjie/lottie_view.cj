@@ -27,6 +27,7 @@ public class LottieView {
     }
 
     protected func aboutToAppear(): Unit {
+        Hilog.error(0, "[性能数据]", "[性能数据]-----[LottieView.aboutToAppear]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
         if (this.config.runOnce) {
             return
         }
