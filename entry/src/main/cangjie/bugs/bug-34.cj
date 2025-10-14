@@ -69,5 +69,9 @@ class bug34 {
         //Hilog.error(0, "lipei", "begin---------------this.animationData.size = ${this.animationData.size}")
     }
 
+    protected func aboutToDisappear(): Unit {
+        this.controller.destroy()
+    }
+
 
 }

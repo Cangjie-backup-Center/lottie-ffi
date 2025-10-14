@@ -138,4 +138,8 @@ class EntryView {
         Hilog.error(0, "[性能数据]", "[性能数据]-----[首页圣诞老人]-[begin]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
     }
 
+    protected func aboutToDisappear(): Unit {
+        this.controller.destroy()
+    }
+
 }

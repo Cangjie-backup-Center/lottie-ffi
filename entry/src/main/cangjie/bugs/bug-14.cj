@@ -82,5 +82,8 @@ class bug14 {
         Hilog.error(0, "[性能数据]", "[性能数据]-----[牛头]-[begin]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
     }
 
+    protected func aboutToDisappear(): Unit {
+        this.controller.destroy()
+    }
 
 }

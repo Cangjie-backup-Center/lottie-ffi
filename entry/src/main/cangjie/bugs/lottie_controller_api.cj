@@ -134,4 +134,8 @@ class LottieControllerApi {
         Hilog.error(0, "[性能数据]", "[性能数据]-----[happy2016]-[begin]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
     }
 
+    protected func aboutToDisappear(): Unit {
+        this.controller.destroy()
+    }
+
 }
