@@ -1,4 +1,4 @@
-package ohos_app_cangjie_entry_test
+package ohos_app_cangjie_entry_test.LLT
 
 import ohos_app_cangjie_entry_test.unittest_support.registerTestSuite
 

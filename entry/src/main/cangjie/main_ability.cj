@@ -29,6 +29,7 @@ class MainAbility <: UIAbility {
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
         AppLog.info("MainAbility onWindowStageCreate.")
-        windowStage.loadContent("EntryView")
+//        windowStage.loadContent("EntryTestC1")
+        windowStage.loadContent("EntryTestC1")
     }
 }
