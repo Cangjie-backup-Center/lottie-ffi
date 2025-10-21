@@ -189,6 +189,11 @@ class EntryTestC1 {
                         .onClick({
                             => Router.push(url: "EntryView")
                         })
+                        Button('Test_Lottie_02')
+                        .id("Test_Lottie_0200")
+                        .onClick {
+                            => Router.push(url: "Test_Lottie02")
+                        }
                 }
             }.margin(right: 15)
         }

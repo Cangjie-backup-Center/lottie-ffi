@@ -114,7 +114,22 @@ class ApiList {
                             .onClick {
                                 => Router.push(url: "bug34")
                             }
-
+                        Button('Test_Lottie_01')
+                        .id("Test_Lottie_0100")
+                            .width(90.percent)
+                            .height(35)
+                            .shape(ShapeType.Normal)
+                            .onClick {
+                                => Router.push(url: "Test_Lottie01")
+                            }
+//                        Button('Test_Lottie_02')
+//                        .id("Test_Lottie_0200")
+//                            .width(90.percent)
+//                            .height(35)
+//                            .shape(ShapeType.Normal)
+//                            .onClick {
+//                                => Router.push(url: "Test_Lottie02")
+//                            }
                     }.width(100.percent)
                 }
             }.width(100.percent).height(90.percent).scrollBar(BarState.Off)

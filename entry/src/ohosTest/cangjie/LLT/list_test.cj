@@ -6,4 +6,5 @@ private let register = testsuite()
 
 func testsuite() {
     registerTestSuite {TestExample00()}
+    registerTestSuite {TestExample01()}
 }

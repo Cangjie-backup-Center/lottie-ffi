@@ -562,4 +562,30 @@ class TestExample00 {
         componentButton2.click()
         driver.delayMs(2000)
     }
+
+    @TestCase
+    func testSimple13(): Unit {
+        let driver = Driver.create()
+        let componentButton1_2 = driver.findComponent(On().id("Test_Lottie_0100"))
+        componentButton1_2.click()
+        driver.delayMs(2000)
+
+        let componentButton1 = driver.findComponent(On().id("Test_Lottie_0101"))
+        componentButton1.click()
+        driver.delayMs(2000)
+
+        let componentButton2 = driver.findComponent(On().id("Test_Lottie_0102"))
+        componentButton2.click()
+        driver.delayMs(2000)
+
+        let componentButton3 = driver.findComponent(On().id("Test_Lottie_0103"))
+        componentButton3.click()
+        driver.delayMs(2000)
+        let componentButton4 = driver.findComponent(On().id("Test_Lottie_0104"))
+        componentButton4.click()
+        driver.delayMs(2000)
+        let componentButton5 = driver.findComponent(On().id("Test_Lottie_0105"))
+        componentButton5.click()
+        driver.delayMs(2000)
+    }
 }

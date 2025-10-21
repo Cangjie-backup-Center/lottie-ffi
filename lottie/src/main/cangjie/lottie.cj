@@ -148,7 +148,7 @@ foreign {
     func lottieClearFileCache(url: CString): Unit
     func lottieClearCache(): Unit
     func lottieRemoveCache(lottieId: CString): Unit
-    func LottieSetVisible(lottieId: CString, visible: Bool): Unit
+//    func LottieSetVisible(lottieId: CString, visible: Bool): Unit
     func renderToImage(lottie: CString,frameNum: Float64, width: Float64, height: Float64): ArrayBuffer
 }
 
