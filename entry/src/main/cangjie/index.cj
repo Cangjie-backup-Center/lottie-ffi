@@ -29,7 +29,8 @@ class EntryView {
                     path: "/data/storage/el1/bundle/entry/resources/resfile/navidad.json",
                     loop: 0,
                     autoplay: false,
-                    contentMode: "Contain"
+                    contentMode: "Contain",
+                    useCache: false
                 ), controller: controller)
             }.width(50.percent).height(160).backgroundColor(Color.GRAY)
 
@@ -49,7 +50,7 @@ class EntryView {
                                     this.controller.reload(AnimationConfig(
                                       loop: 2,
                                       autoplay: true,
-                                      path: "/data/storage/el1/bundle/entry/resources/resfile/animation.json"
+                                      path: "https://assets7.lottiefiles.com/packages/lf20_sF7uci.json"
                                     ))
                                 }
                         }
@@ -103,26 +104,34 @@ class EntryView {
                                 }
                         }
 
+                        Row(5) {
+                            Button('API列表')
+                                .width(90.percent)
+                                .height(50)
+                                .shape(ShapeType.Normal)
+                                .onClick {
+                                    =>
+                                    // API列表页面api_list.cj
+                                    Router.push(url: "ApiList")
+                                }
+                                        }
+
                     }.width(100.percent)
                 }
             }.width(100.percent).height(90.percent).scrollBar(BarState.Off)
 
-            //Button('API列表')
-            //    .width(90.percent)
-            //    .height(50)
-            //    .shape(ShapeType.Normal)
-            //    .onClick {
-            //        =>
-            //        // API列表页面api_list.cj
-            //        Router.push(url: "ApiList")
-            //    }
         }.width(100.percent).height(100.percent).padding(top: 20, left: 10, right: 10)
     }
 
-    //protected func aboutToAppear(): Unit {
-    //    let buffer: Array<UInt8> = loadPath(fileName, globalAbilityContext)
-    //    this.animationData = String.fromUtf8(buffer)
-    //    Hilog.error(0, "lipei", "begin---------------this.animationData.size = ${this.animationData.size}")
-    //}
+    protected func aboutToAppear(): Unit {
+        //let buffer: Array<UInt8> = loadPath(fileName, globalAbilityContext)
+        //this.animationData = String.fromUtf8(buffer)
+        //Hilog.error(0, "lipei", "begin---------------this.animationData.size = ${this.animationData.size}")
+        Hilog.error(0, "[性能数据]", "[性能数据]-----[首页圣诞老人]-[begin]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
+    }
+
+    protected func aboutToDisappear(): Unit {
+        this.controller.destroy()
+    }
 
 }
