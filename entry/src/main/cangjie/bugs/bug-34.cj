@@ -51,6 +51,7 @@ class bug34 {
                                 loop: -1,
                                 autoplay: false,
                                 contentMode: "Contain",
+                                useCache: false
                             ), controller: controller)
                         }.width(50.percent).height(160).backgroundColor(Color.GRAY)
 

@@ -26,6 +26,8 @@
 
 #include <fstream>
 
+#include "hilog/log.h"
+
 using namespace rlottie;
 using namespace rlottie::internal;
 
@@ -297,8 +299,21 @@ std::shared_ptr<model::Composition> Animation::loadCompositionFromData(
         vWarning << "jason data is empty";
         return nullptr;
     }
+    // 获取当前时间点
+    auto now = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]--------------------[rlottie]-[json文件解析成对象]-[开始]-times = %{public}lld", seconds.count());
+
     auto composition = model::loadFromData(std::move(jsonData), key,
                                            resourcePath, cachePolicy);
+
+    // 获取当前时间点
+    auto now2 = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds2 = std::chrono::duration_cast<std::chrono::nanoseconds>(now2.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]--------------------[rlottie]-[json文件解析成对象]-[结束]-times = %{public}lld", seconds2.count());
+
     return composition;
 }
 

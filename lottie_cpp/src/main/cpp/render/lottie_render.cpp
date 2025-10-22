@@ -56,9 +56,19 @@ void LottieRender::RenderTree(const std::string xcomponentId, const LOTLayerNode
         DRAWING_LOGE("Failed to get window for xcomponentId: %s", xcomponentId.c_str());
         return;
     }
+
+    // 获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[GPU初始化]-[1]-times = %{public}lld", seconds.count());
+
     if (gpuContext_ == nullptr) {
         gpuContext_ = OH_Drawing_GpuContextCreate();
     }
+
+    // 获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds2 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[GPU初始化]-[2]-times = %{public}lld", seconds2.count());
+
     int32_t width = 0;
     int32_t height = 0;
     lottieRenderLayer_->SetSize(calculatePosition->width, calculatePosition->height);
@@ -68,14 +78,44 @@ void LottieRender::RenderTree(const std::string xcomponentId, const LOTLayerNode
     }
     OH_Drawing_Image_Info imageinfo = {static_cast<int32_t>(width), static_cast<int32_t>(height),
                                        COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_PREMUL};
+
+    // 获取当前时间点,转换为Unix时间戳（秒）
+    auto seconds00 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[render]-[a]-times = %{public}lld", seconds00.count());
+
     surface_ = OH_Drawing_SurfaceCreateOnScreen(gpuContext_, imageinfo, window);
+
+    // 获取当前时间点,转换为Unix时间戳（秒）
+    auto seconds13 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[render]-[b]-times = %{public}lld", seconds13.count());
+
     canvas_ = std::make_shared<drawing::Canvas>(OH_Drawing_SurfaceGetCanvas(surface_));
+
+    // 获取当前时间点,转换为Unix时间戳（秒）
+    auto seconds14 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[render]-[c]-times = %{public}lld", seconds14.count());
+
     this->HandleCanvas(canvas_, calculatePosition);
 
     // 处理根层节点
     lottieRenderLayer_->RenderLayer(canvas_, rootNode);
+
+    // 获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds4 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[render]-[1]-times = %{public}lld", seconds4.count());
+
     lottieRenderLayer_->PrintRenderInfo();
+
+    // 获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds11 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[render]-[2]-times = %{public}lld", seconds11.count());
+
     OH_Drawing_SurfaceFlush(surface_);
+
+    // 获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds5 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[render]-[3]-times = %{public}lld", seconds5.count());
+
     OH_Drawing_SurfaceDestroy(surface_);
 }
 

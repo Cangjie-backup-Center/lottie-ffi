@@ -543,7 +543,7 @@ bool LottieHandler::InitHandleData(void)
     // 转换为Unix时间戳（秒）
     auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch());
     OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[json文件解析成对象]-[开始]-times = %{public}lld", seconds.count());
-    
+
     // 加载动画数据
     bool isLoadSuccess = LoadAnimationData();
     if (!isLoadSuccess) {

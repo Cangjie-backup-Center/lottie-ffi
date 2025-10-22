@@ -27,9 +27,11 @@ class EntryView {
             Column {
                 LottieView(config: AnimationConfig(
                     path: "/data/storage/el1/bundle/entry/resources/resfile/navidad.json",
+                    //path: "/data/storage/el1/bundle/entry/resources/resfile/grunt.json",
                     loop: 0,
                     autoplay: false,
-                    contentMode: "Contain"
+                    contentMode: "Contain",
+                    useCache: false
                 ), controller: controller)
             }.width(50.percent).height(160).backgroundColor(Color.GRAY)
 
@@ -77,9 +79,9 @@ class EntryView {
                                 .shape(ShapeType.Normal)
                                 .onClick {
                                     =>
-                                    Hilog.error(0, "lipei", "[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
-                                    Hilog.error(0, "lipei", "[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
-                                    Hilog.error(0, "lipei", "[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
+                                    Hilog.error(0, "lipei", "[性能数据]--[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
+                                    Hilog.error(0, "lipei", "[性能数据]--[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
+                                    Hilog.error(0, "lipei", "[性能数据]--[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
                                     this.controller.destroy()
                                 }
                         }

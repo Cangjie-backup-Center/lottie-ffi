@@ -115,9 +115,37 @@ bool DataManager::InitFromFile(std::string path)
     filePath_ = ptr->GetFilePath();
     HITRACE("Lottie::Format Json", FormatJson(data.first.get(), data.second));
     std::string jsonData(reinterpret_cast<char *>(data.first.get()), data.second);
+
+    // 获取当前时间点
+    auto now = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[解析]-[1]-times = %{public}lld", seconds.count());
+
     auto composition = rlottie::Animation::loadCompositionFromData(std::move(jsonData), path_, ptr->GetResourcePath());
+
+    // 获取当前时间点
+    auto now2 = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds2 = std::chrono::duration_cast<std::chrono::nanoseconds>(now2.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[解析]-[2]-times = %{public}lld", seconds2.count());
+
     UpdataImageAssets(composition);
+
+    // 获取当前时间点
+    auto now3 = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds3 = std::chrono::duration_cast<std::chrono::nanoseconds>(now3.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[init元素树]-[1]-times = %{public}lld", seconds3.count());
+
     player = rlottie::Animation::loadAnimationFromComposition(composition);
+
+    // 获取当前时间点
+    auto now4 = std::chrono::system_clock::now();
+    // 转换为Unix时间戳（秒）
+    auto seconds4 = std::chrono::duration_cast<std::chrono::nanoseconds>(now4.time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[init元素树]-[2]-times = %{public}lld", seconds4.count());
+
     if (player == nullptr) {
         return false;
     }

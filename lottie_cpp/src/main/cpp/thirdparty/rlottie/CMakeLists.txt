@@ -87,6 +87,7 @@ find_package( Threads )
 
 target_link_libraries(rlottie
                     PUBLIC
+                        libhilog_ndk.z.so
                         "${CMAKE_THREAD_LIBS_INIT}"
                      )
 

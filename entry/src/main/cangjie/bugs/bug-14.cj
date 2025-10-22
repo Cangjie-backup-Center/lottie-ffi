@@ -63,12 +63,19 @@ class bug14 {
                                 loop: -1,
                                 autoplay: false,
                                 contentMode: "Contain",
+                                useCache: false
                             ), controller: controller)
                         }.width(50.percent).height(160).backgroundColor(Color.GRAY)
 
                 Column() {
                     Button("togglePause").onClick {
                         this.controller.togglePause()
+                    }.margin(top:40)
+                    Button("destroy").onClick {
+                        Hilog.error(0, "lipei", "[性能数据]--[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
+                        Hilog.error(0, "lipei", "[性能数据]--[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
+                        Hilog.error(0, "lipei", "[性能数据]--[destroy定位]---------------------[执行 controller.destroy() 函数]------------------")
+                        this.controller.destroy()
                     }.margin(top:40)
                 }
             }
