@@ -16,7 +16,7 @@ foreign {
     func cj_LottieController_onSurfaceCreated(jView: Int64, surfaceId: Int64, surfaceWidth: UInt64, surfaceHeight: UInt64): Unit
     func cj_LottieController_onSurfaceChanged(jView: Int64, surfaceId: Int64, surfaceWidth: UInt64, surfaceHeight: UInt64): Unit
 
-    func cj_LottieController_getId(ptr: Int64): CJBytesArray
+    //func cj_LottieController_getId(ptr: Int64): CJBytesArray
     func cj_LottieController_setId(ptr: Int64, lottieId: CString): Bool
     func cj_LottieController_isLoaded(ptr: Int64): CJBoolStruct
     func cj_LottieController_get_currentFrame(ptr: Int64): CJFloat64Struct
@@ -73,7 +73,7 @@ public class LottieController <: XComponentController {
 
     var isNull: Bool = true
 
-    private var mt = Mutex()
+    //private var mt = Mutex()
 
     // Binding with C code, the object pointer returned by C code.
     private var ptr: Int64 = 0
@@ -122,17 +122,18 @@ public class LottieController <: XComponentController {
     public var lottieIdIsUpdate: Bool = false
     public mut prop lottieId: String {
         get() {
-            unsafe {
-                if (lottieIdIsUpdate) {
-                    return this.lottieId_
-                }
+            return this.lottieId_
+            //unsafe {
+                //if (lottieIdIsUpdate) {
+                //    return this.lottieId_
+                //}
 
-                let res: CJBytesArray = cj_LottieController_getId(this.ptr)
-                let str = BytesArrayToString(res)
-                free_CJBytesArray(res)
-                lottieIdIsUpdate = true
-                return str
-            }
+                //let res: CJBytesArray = cj_LottieController_getId(this.ptr)
+                //let str = BytesArrayToString(res)
+                //free_CJBytesArray(res)
+                //lottieIdIsUpdate = true
+                //return str
+            //}
         }
         set(value) {
             unsafe {
