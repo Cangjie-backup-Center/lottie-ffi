@@ -70,19 +70,21 @@ public:
     const ImageAssetDelegateType &GetImageAssetDelegate() const;
     void SetImageAssetDelegate(ImageAssetDelegateType &imgAssets);
 
-    const double &GetFrameRate() const;
+    const double GetFrameRate() const;
     void SetFrameRate(double &frameRate);
 
     std::shared_ptr<NativeResourceManager> GetResManager();
     void SetResManager(std::shared_ptr<NativeResourceManager> resManager);
 
-    const bool &GetUseCache() const;
+    const bool GetUseCache() const;
     void SetUseCache(bool &useCache);
     
-    const double &GetRadius() const;
+    const double GetRadius() const;
     
-    const double &GetbgColor() const;
-
+    const double GetbgColor() const;
+    
+    const bool GetImageCache() const;
+    
     const int64_t &GetAnimator() const;
 
 protected:
@@ -102,6 +104,7 @@ protected:
     bool useCache_{true};
     double radius_{0.0};
     double bgColor_{0};
+    bool useImageCache_{false};
     
     /**
      * cangjie 端利用 @ohos.animator 和 c 交互，c 端 Animator 对象的指针值。

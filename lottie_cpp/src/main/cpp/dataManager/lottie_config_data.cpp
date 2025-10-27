@@ -122,7 +122,7 @@ void LottieConfig::SetImageAssetDelegate(ImageAssetDelegateType &imgAssets)
     imgAssets_ = imgAssets;
 }
 
-const double &LottieConfig::GetFrameRate() const
+const double LottieConfig::GetFrameRate() const
 {
     return frameRate_;
 }
@@ -142,7 +142,7 @@ void LottieConfig::SetResManager(std::shared_ptr<NativeResourceManager> resManag
     resManager_ = resManager;
 }
 
-const bool &LottieConfig::GetUseCache() const
+const bool LottieConfig::GetUseCache() const
 {
     return useCache_;
 }
@@ -152,15 +152,21 @@ void LottieConfig::SetUseCache(bool &useCache)
     useCache_ = useCache;
 }
 
-const double &LottieConfig::GetRadius() const
+const double LottieConfig::GetRadius() const
 {
     return radius_;
 }
 
-const double &LottieConfig::GetbgColor() const
+const double LottieConfig::GetbgColor() const
 {
     return bgColor_;
 }
+
+const bool LottieConfig::GetImageCache() const
+{
+    return useImageCache_;
+}
+
 
 const int64_t &LottieConfig::GetAnimator() const
 {

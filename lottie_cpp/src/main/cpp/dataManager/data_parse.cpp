@@ -167,11 +167,12 @@ bool CommonParse::Resolve()
     return false;
 }
 
-CommonParse::CommonParse(std::string path)
+CommonParse::CommonParse(std::string path, std::shared_ptr<NativeResourceManager> resourceManager)
 {
     path_ = path;
     type_ = ResourcesType::COMMON;
     key_ = GeneratorKey(path_);
+    resourceManager_ = resourceManager;
 }
 
 CommonParse::~CommonParse()
@@ -184,6 +185,12 @@ bool CommonParse::LoadJsonFromCommon()
     if (ret == 0) {
         return LoadJsonFromSandbox();
     }
+
+    bool isRawFile = LoadJsonFromRawFile();
+    if (isRawFile) {
+        return isRawFile;
+    }
+
     return LoadJsonFromNetwork();
 }
 
@@ -213,6 +220,43 @@ bool CommonParse::LoadJsonFromSandbox()
         // 处理部分读取或失败
         DRAWING_LOGE("CommonParse::LoadJsonFromSandbox: Read file went wrong!");
         delete [] buffer;
+        return false;
+    }
+    std::shared_ptr<uint8_t> ptr(buffer, [](uint8_t *data) {
+        delete[] data;
+        data = nullptr;
+    });
+    jsonData_ = std::move(ptr);
+    size_ = length;
+    return true;
+}
+
+bool CommonParse::LoadJsonFromRawFile()
+{
+    // 如果本地有文件緩存，直接从缓存中读取
+    if (useCache_) {
+        // 如果本地有文件緩存，直接从缓存中读取
+        auto fileData = FileCache::GetInstance()->GetFileData(path_);
+        if (fileData.second > 0) {
+            size_ = fileData.second;
+            jsonData_ = std::move(fileData.first);
+            return true;
+        }
+    }
+    uint8_t *buffer = nullptr;
+    int64_t length = 0;
+    RawFile64 *rFile = OH_ResourceManager_OpenRawFile64(resourceManager_.get(), path_.c_str());
+    if (rFile != nullptr) {
+        uint64_t len = OH_ResourceManager_GetRawFileRemainingLength64(rFile);
+        if (buffer == nullptr) {
+            buffer = (uint8_t *)malloc((len + 1) * sizeof(uint8_t));
+        }
+        length = OH_ResourceManager_ReadRawFile64(rFile, buffer, len);
+        buffer[length] = 0;
+        OH_ResourceManager_CloseRawFile64(rFile);
+        rFile = nullptr;
+    }
+    if (buffer == nullptr) {
         return false;
     }
     std::shared_ptr<uint8_t> ptr(buffer, [](uint8_t *data) {

@@ -69,14 +69,15 @@ protected:
 class CommonParse : public JsonData {
 public:
     bool Resolve() override;
-    CommonParse(std::string path);
+    CommonParse(std::string path, std::shared_ptr<NativeResourceManager> resourceManager);
     ~CommonParse();
 
 private:
     bool LoadJsonFromCommon();
     bool LoadJsonFromSandbox();
     bool LoadJsonFromNetwork();
-
+    bool LoadJsonFromRawFile();
+    std::shared_ptr<NativeResourceManager> resourceManager_{nullptr};
     std::string path_;
 };
 
