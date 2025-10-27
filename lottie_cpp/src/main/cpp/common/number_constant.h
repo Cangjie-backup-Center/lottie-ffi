@@ -36,5 +36,6 @@ constexpr int PIXEL_OFFSET = 1;
 constexpr int CENTER_DIVISOR = 2;
 constexpr int MAX_8BIT_COLOR = 255;
 constexpr float MAX_8BIT_COLOR_FLOAT = 255.0f;
+constexpr int NUM_GPUAPI = 16;
 } // namespace LottieTurbo
 #endif // LOTTIETURBO_NUMBER_CONSTANT_H
