@@ -120,6 +120,8 @@ struct VImageLoader::Impl {
         // premultiply alpha
         if (channel == 4) {
             convertToBGRAPremul(data, width, height);
+        } else {
+            convertToBGRA(data, width, height);
         }
 
         // create a bitmap of same size.

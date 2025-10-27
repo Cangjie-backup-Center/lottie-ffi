@@ -739,7 +739,7 @@ model::TextDocument LottieParserImpl::parseTextProperties()
     while (const char *key = NextObjectKey()) {
         if (0 == strcmp(key, "s")) { // 字体大小
             RAPIDJSON_ASSERT(PeekType() == kNumberType);
-            obj.mSize = GetInt();
+            obj.mSize = GetDouble();
         } else if (0 == strcmp(key, "f")) { // 字体系列
             RAPIDJSON_ASSERT(PeekType() == kStringType);
             obj.mFont = std::string(GetString());

@@ -13,7 +13,7 @@ if (NOT DEFINED BUILD_SHARED_LIBS)
 endif()
 
 #declare target
-add_library( rlottie )
+add_library( rlottie STATIC)
 set_target_properties( rlottie PROPERTIES DEFINE_SYMBOL RLOTTIE_BUILD )
 
 #declare version of the target
@@ -27,7 +27,7 @@ set_target_properties(rlottie PROPERTIES
 #declare alias so that library can be used inside the build tree, e.g. when testing
 add_library(rlottie::rlottie ALIAS rlottie)
 
-option(LOTTIE_MODULE "Enable LOTTIE MODULE SUPPORT" ON)
+option(LOTTIE_MODULE "Enable LOTTIE MODULE SUPPORT" OFF)
 option(LOTTIE_THREAD "Enable LOTTIE THREAD SUPPORT" ON)
 option(LOTTIE_CACHE "Enable LOTTIE CACHE SUPPORT" ON)
 option(LOTTIE_TEST "Build LOTTIE AUTOTESTS" OFF)
@@ -45,11 +45,6 @@ target_include_directories(rlottie
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/vector>
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
     )
-
-if(CMAKE_BUILD_TYPE STREQUAL "Release")
-target_link_options(rlottie PUBLIC -s)
-endif()
-
 #declare common target compilation options
 if(MSVC)
     target_compile_options(rlottie
@@ -91,12 +86,16 @@ target_link_libraries(rlottie
                         "${CMAKE_THREAD_LIBS_INIT}"
                      )
 
-if (NOT APPLE AND NOT WIN32)
-    target_link_libraries(rlottie
-                        PRIVATE
-                            "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/rlottie.expmap"
-                          )
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+target_link_options(rlottie PUBLIC -s)
 endif()
+
+#if (NOT APPLE AND NOT WIN32)
+#    target_link_libraries(rlottie
+#                        PRIVATE
+#                            "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/rlottie.expmap"
+#                          )
+#endif()
 
 if (LOTTIE_MODULE)
     # for dlopen, dlsym and dlclose dependancy

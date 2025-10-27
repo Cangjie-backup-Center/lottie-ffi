@@ -17,7 +17,11 @@ add_library(boundscheck
             STATIC
             ${TAGET_BOUNDSCHECK_SRC_PATH}/memcpy_s.c
             ${TAGET_BOUNDSCHECK_SRC_PATH}/strncpy_s.c
-            ${TAGET_BOUNDSCHECK_SRC_PATH}/securecutil.c)
+            ${TAGET_BOUNDSCHECK_SRC_PATH}/securecutil.c
+            ${TAGET_BOUNDSCHECK_SRC_PATH}/sprintf_s.c
+            ${TAGET_BOUNDSCHECK_SRC_PATH}/memset_s.c
+            ${TAGET_BOUNDSCHECK_SRC_PATH}/vsprintf_s.c
+            ${TAGET_BOUNDSCHECK_SRC_PATH}/secureprintoutput_a.c)
 
 include_directories(${TAGET_BOUNDSCHECK_SRC_PATH}
                     ${CMAKE_CURRENT_SOURCE_DIR}
