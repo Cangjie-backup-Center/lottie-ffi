@@ -33,12 +33,6 @@ void LottieHandler::AdvanceFrame()
     }
     this->UpdateFrameModifier();
     this->AdvanceTime(elapsedTime);
-
-    DRAWING_LOGD("AdvanceFrame(), absoluteFrameToPlay_: %{public}f", absoluteFrameToPlay_);
-    DRAWING_LOGD("AdvanceFrame(), firstFrame: "
-                 "%{public}f, endFrame: %{public}f, totalFrame: "
-                 "%{public}f, offsetFrame: %{public}f",
-                 firstFrame_, endFrame_, totalFrames_, offsetFrame_);
     lastTimestamp_ = currentTimestamp;
 }
 
@@ -49,8 +43,6 @@ void LottieHandler::AdvanceTime(double const &elapsedTime)
     // frameModifier_ = 步长（根据速度和方向得出）* 每毫秒应该绘制多少帧
     // 每毫秒应该绘制多少帧 = 动画源帧率 / 1000.0
     auto nextFrame = this->AbsoluteFrameToRelative(absoluteFrameToPlay_) + frameModifier_ * elapsedTime;
-    DRAWING_LOGD("AdvanceTime(), nextRelativeFrame: %{public}f, elapsedTime: %{public}f", nextFrame, elapsedTime);
-
     auto frame = nextFrame;
     if (nextFrame >= totalFrames_ || nextFrame < 0) {
         // 最后一帧时，检查是否需要替换segments_
@@ -117,9 +109,6 @@ void LottieHandler::UpdateFrameModifier()
     // 每毫秒应该绘制多少帧 = 动画源帧率 / 1000.0
     // frameModifier_ = 前进步长 * 每毫秒应该绘制多少帧
     frameModifier_ = modifier * (lottieFileFrameRate_ / rate);
-    DRAWING_LOGD("UpdateFrameModifier(), frameModifier_: %{public}f, direction: %{public}d, frameRate: %{public}f, "
-                 "speed_: %{public}f,",
-                 frameModifier_, static_cast<int>(direction), frameRate_, playSpeed_);
 }
 
 float LottieHandler::UpdateCurrentSegment(AnimationSegment const &segment)
@@ -154,6 +143,9 @@ float LottieHandler::UpdateCurrentSegment(AnimationSegment const &segment)
         trigger->func = std::bind(func, lottieListener_.get(), LottieEventType::ON_SEGMENT_START);
 
         safeFunc_(trigger);
+    }
+    if (clottieListener_ && clottieListener_->segmentStart) {
+        clottieListener_->segmentStart();
     }
     return nextFrame;
 }
@@ -204,16 +196,24 @@ bool LottieHandler::CheckLoop()
         }
     };
     if (std::holds_alternative<bool>(loopValue) && std::get<bool>(loopValue)) {
-        auto trigger = new LottieHandler::TriggerData;
-        trigger->func = std::bind(func, lottieListener_.get(), LottieEventType::ON_LOOP_COMPLETE);
-
-        safeFunc_(trigger);
+        if (lottieListener_) {
+            auto trigger = new LottieHandler::TriggerData;
+            trigger->func = std::bind(func, lottieListener_.get(), LottieEventType::ON_LOOP_COMPLETE);
+            safeFunc_(trigger);
+        }
+        if (clottieListener_ && clottieListener_->loopComplete) {
+            clottieListener_->loopComplete();
+        }
         return true;
     } else if (std::holds_alternative<int>(loopValue) && playCount_ < std::get<int>(loopValue)) {
-        auto trigger = new LottieHandler::TriggerData;
-        trigger->func = std::bind(func, lottieListener_.get(), LottieEventType::ON_LOOP_COMPLETE);
-
-        safeFunc_(trigger);
+        if (lottieListener_) {
+            auto trigger = new LottieHandler::TriggerData;
+            trigger->func = std::bind(func, lottieListener_.get(), LottieEventType::ON_LOOP_COMPLETE);
+            safeFunc_(trigger);
+        }
+        if (clottieListener_ && clottieListener_->loopComplete) {
+            clottieListener_->loopComplete();
+        }
         return true;
     } else {
         // 播放完成. 停留在最后一个segment上
@@ -348,23 +348,13 @@ void LottieHandler::Complete()
 
         safeFunc_(trigger);
     }
+    if (clottieListener_ && clottieListener_->complete) {
+        clottieListener_->complete();
+    }
 }
 
-void LottieHandler::Reload()
+void LottieHandler::CallBack(LottieEventType type)
 {
-    Stop();
-    bool isLoadSuccess{true};
-
-    LottieEventType type;
-    if (lottieConfig_->GetAnimationData() != "") {
-        isLoadSuccess = dataManager_->InitFromJson(lottieConfig_->GetAnimationData());
-    } else if (lottieConfig_->GetPath() != "") {
-        isLoadSuccess = dataManager_->InitFromFile(lottieConfig_->GetPath());
-    } else {
-        isLoadSuccess = dataManager_->InitFromFile(lottieConfig_->GetResource());
-    }
-    // 数据加载失败，包含json文件解析及其图片数据获取失败 或者成功type
-    type = isLoadSuccess ? LottieEventType::ON_LOADED_IMAGES : LottieEventType::ON_DATA_FAILED;
     if (lottieListener_) {
         auto func = [](LottieListener *listener, LottieEventType type) {
             if (listener) {
@@ -373,10 +363,35 @@ void LottieHandler::Reload()
         };
         auto trigger = new LottieHandler::TriggerData;
         trigger->func = std::bind(func, lottieListener_.get(), type);
-
         safeFunc_(trigger);
     }
+    if (clottieListener_) {
+        if (type == LottieEventType::ON_LOADED_IMAGES && clottieListener_->loadedImages) {
+            clottieListener_->loadedImages();
+        } else if (type == LottieEventType::ON_DATA_FAILED && clottieListener_->dataFailed) {
+            clottieListener_->dataFailed();
+        }
+    }
+}
 
+bool LottieHandler::Reload()
+{
+    Stop();
+    bool isLoadSuccess{true};
+    LottieEventType type;
+    if (lottieConfig_->GetAnimationData() != "") {
+        isLoadSuccess = dataManager_->InitFromJson(lottieConfig_->GetAnimationData());
+    } else if (lottieConfig_->GetPath() != "") {
+        isLoadSuccess = dataManager_->InitFromFile(lottieConfig_->GetPath());
+    } else {
+        isLoadSuccess = dataManager_->InitFromFile(lottieConfig_->GetResource());
+    }
+    if (isLoadSuccess == false) {
+        return false;
+    }
+    // 数据加载失败，包含json文件解析及其图片数据获取失败 或者成功type
+    type = isLoadSuccess ? LottieEventType::ON_LOADED_IMAGES : LottieEventType::ON_DATA_FAILED;
+    CallBack(type);
     if (dataManager_->player) {
         // 从0开始，总帧数需减1
         lottieFileTotalFrames_ = static_cast<float>(dataManager_->player->totalFrame() - 1);
@@ -395,9 +410,11 @@ void LottieHandler::Reload()
         animator_->UpdateFrameRateRange();
         isLoaded_ = true;
         AdvanceFrame();
+        return true;
     } else {
         DRAWING_LOGE("LottieHandler::InitHandleData lottieId(%{public}s): dataManager_->player is NULL",
                      lottieId_.c_str());
+        return false;
     }
 }
 
@@ -410,7 +427,6 @@ void LottieHandler::ChangeColor(std::string path, std::vector<float> setColor)
     setColor[NUM_0] = setColor[NUM_0] / UINT8_MAX;
     setColor[NUM_1] = setColor[NUM_1] / UINT8_MAX;
     setColor[NUM_2] = setColor[NUM_2] / UINT8_MAX;
-
     rlottie::Color color = {setColor[NUM_0], setColor[NUM_1], setColor[NUM_2]};
     if (!dataManager_->player) {
         return;
@@ -465,7 +481,7 @@ void LottieHandler::SetAnimatorCallBack(std::function<void()> func)
 
 void LottieHandler::TriggerListenerEvent(LottieEventType type)
 {
-    if (lottieListener_ && safeFunc_) {
+    if (lottieListener_ != nullptr && safeFunc_ != nullptr) {
         auto func = [](LottieListener *listener, LottieEventType type) {
             if (listener) {
                 listener->TriggerEvent(type);
@@ -492,6 +508,13 @@ bool LottieHandler::LoadAnimationData()
     // 触发数据加载事件(成功或失败)
     LottieEventType type = isLoadSuccess ? LottieEventType::ON_LOADED_IMAGES : LottieEventType::ON_DATA_FAILED;
     TriggerListenerEvent(type);
+    if (clottieListener_) {
+        if (type == LottieEventType::ON_LOADED_IMAGES && clottieListener_->loadedImages) {
+            clottieListener_->loadedImages();
+        } else if (type == LottieEventType::ON_DATA_FAILED && clottieListener_->dataFailed) {
+            clottieListener_->dataFailed();
+        }
+    }
 
     return isLoadSuccess;
 }
@@ -538,24 +561,20 @@ void LottieHandler::ConfigureFrameRate()
 
 bool LottieHandler::InitHandleData(void)
 {
-    // 获取当前时间点
-    auto now = std::chrono::system_clock::now();
-    // 转换为Unix时间戳（秒）
-    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch());
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[json文件解析成对象]-[开始]-times = %{public}lld", seconds.count());
+
+    // 获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[json文件解析成对象]-[开始]-times = %{public}lld", seconds.count());
 
     // 加载动画数据
     bool isLoadSuccess = LoadAnimationData();
     if (!isLoadSuccess) {
         return false;
     }
-    
-    
-    // 获取当前时间点
-    auto now2 = std::chrono::system_clock::now();
-    // 转换为Unix时间戳（秒）
-    auto seconds2 = std::chrono::duration_cast<std::chrono::nanoseconds>(now2.time_since_epoch());
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[json文件解析成对象]-[结束]-times = %{public}lld", seconds2.count());
+
+    // 获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds2 = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]---------------------[json文件解析成对象]-[结束]-times = %{public}lld", seconds2.count());
 
     // 初始化动画参数
     if (!InitializeAnimationParameters()) {
@@ -567,6 +586,9 @@ bool LottieHandler::InitHandleData(void)
 
     // 触发数据就绪事件
     TriggerListenerEvent(LottieEventType::ON_DATA_READY);
+    if (clottieListener_ && clottieListener_->dataReady) {
+        clottieListener_->dataReady();
+    }
 
     return true;
 }
@@ -619,8 +641,13 @@ LottieHandler::~LottieHandler()
                 delete listener;
                 listener = nullptr;
             }
+            //if (safeFunc) {
+            //    napi_release_threadsafe_function(safeFunc, napi_tsfn_release);
+            //}
         };
-        auto trigger = new LottieHandler::TriggerData;
+        //auto trigger = new LottieHandler::TriggerData;
+        //trigger->func = std::bind(func, lottieListener_.release(), safeFunc_);
+        lottieListener_ = nullptr;
         //TODO:lipei------------------[2250923]----------------------------------
         //safeFunc_(trigger);
     }

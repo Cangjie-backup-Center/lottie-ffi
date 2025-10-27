@@ -20,6 +20,7 @@
 #include "dataManager/data_manager.h"
 #include "dataManager/data_parse.h"
 #include "cangjie/lottie_config_data_bridge.h"
+#include "lottie_c.h"
 #include "cangjie/lottie_listener.h"
 #include <arkui/native_node.h>
 #include <chrono>
@@ -41,7 +42,7 @@ enum class Direction {
 
 constexpr float INVALID_FRAME = -1.0; // 无效帧
 
-//class LottieControllerBridge;
+class LottieControllerBridge;
 
 class LottieHandler {
 public:
@@ -63,6 +64,7 @@ public:
     ~LottieHandler();
     std::shared_ptr<Animator> animator_{nullptr};
     std::unique_ptr<LottieListener> lottieListener_{nullptr};
+    std::shared_ptr<CLottieListener> clottieListener_{nullptr};
     std::shared_ptr<DataManager> dataManager_{nullptr};
 
     std::function<void(LottieHandler::TriggerData *)> safeFunc_;
@@ -204,7 +206,7 @@ public:
     /**
      * @brief 重新加载参数播放动画
      */
-    void Reload();
+    bool Reload();
 
     /**
      * @brief 修改动画图层颜色
@@ -457,6 +459,7 @@ public:
     int skip_{0};
 
 private:
+    void CallBack(LottieEventType type);
     std::string lottieId_;
     std::shared_ptr<LottieConfig> lottieConfig_{nullptr};
     std::vector<AnimationSegment> segments_;
