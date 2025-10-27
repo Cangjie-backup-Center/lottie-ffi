@@ -142,7 +142,7 @@ void LottieXcomponentNode::ScheduleRenderTask(float absoluteFrameToPlay, int64_t
 
         auto lotLayerNode = handler->dataManager_->player->renderTree(
                                 ab, position.width, position.height, position.keepAspectRatio);
-        render->RenderTree(handler->GetLottieId(), lotLayerNode, (LottieTurbo::CalculatePosition *)&position);
+        render->Render(handler->GetLottieId(), lotLayerNode, (LottieTurbo::CalculatePosition *)&position, ab);
         
         
         // 获取当前时间点

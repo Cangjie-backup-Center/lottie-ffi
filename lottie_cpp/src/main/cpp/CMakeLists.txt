@@ -17,6 +17,7 @@ set(CMAKE_SKIP_RPATH TRUE)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}
                     ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty
                     ${CMAKE_CURRENT_SOURCE_DIR}/render/drawing
+                    ${CMAKE_CURRENT_SOURCE_DIR}/include
                     )
 
 add_subdirectory(thirdparty)
@@ -43,8 +44,10 @@ add_library(lottie_cpp SHARED
                            controller/lottie_handler.cpp
                            datamanager/data_manager.cpp
                            render/lottie_render.cpp
+                           render/lottie_render_gpu.cpp
                            render/lottie_render_layer.cpp
                            render/lottie_render_node.cpp
+                           render/lottie_render_nativewindow.cpp
                            node/lottie_manager_map.cpp
                            render/drawing/brush.cpp
                            render/drawing/gly_path_bag.cpp
@@ -77,15 +80,13 @@ target_link_libraries(lottie_cpp PUBLIC libace_napi.z.so
                                      libohcrypto.so
                                      libnative_window.so
                                      libffrt.z.so
+                                     libdeviceinfo_ndk.z.so
                                      boundscheck
                                      )
 
-add_compile_definitions(LOTTIE_LOGGING_SUPPORT)
-
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     target_compile_definitions(lottie_cpp PUBLIC RELEASE_MODE=1)
-    target_compile_options(lottie_cpp PUBLIC -fvisibility=hidden)
-    target_link_options(lottie_cpp PUBLIC -s)
+    target_compile_options(lottie_cpp PUBLIC -s)
 else()
     target_compile_definitions(lottie_cpp PUBLIC RELEASE_MODE=0)
     target_link_libraries(lottie_cpp PUBLIC libhitrace_ndk.z.so)
@@ -98,3 +99,6 @@ elseif("${OHOS_ARCH}" STREQUAL "x86_64")
     target_link_directories(lottie_cpp PUBLIC ${HMOS_SDK_NATIVE}/sysroot/usr/lib/x86_64-linux-ohos)
 endif()
 
+set(LOTTIEC_INSTALL_PATH "${CMAKE_SOURCE_DIR}/../../../")
+add_custom_command(TARGET lottie_cpp POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/include ${LOTTIEC_INSTALL_PATH}/include)
