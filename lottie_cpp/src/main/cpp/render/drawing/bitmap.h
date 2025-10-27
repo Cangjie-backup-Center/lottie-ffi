@@ -41,7 +41,7 @@ public:
 
     // 从像素创建位图
     static Bitmap CreateFromPixels(OH_Drawing_Image_Info *imageInfo, void *pixels, uint32_t rowBytes);
-
+    void ResetPixels(OH_Drawing_Image_Info *imageInfo, void *pixels, uint32_t rowBytes);
     // 构建位图
     void Build(uint32_t width, uint32_t height, const OH_Drawing_BitmapFormat &format);
 

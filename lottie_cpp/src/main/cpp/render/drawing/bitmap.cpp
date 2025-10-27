@@ -27,6 +27,10 @@ Bitmap Bitmap::CreateFromPixels(OH_Drawing_Image_Info *imageInfo, void *pixels, 
     bitmap.bitmap_.reset(OH_Drawing_BitmapCreateFromPixels(imageInfo, pixels, rowBytes));
     return bitmap;
 }
+void Bitmap::ResetPixels(OH_Drawing_Image_Info *imageInfo, void *pixels, uint32_t rowBytes)
+{
+    bitmap_.reset(OH_Drawing_BitmapCreateFromPixels(imageInfo, pixels, rowBytes));
+}
 
 void Bitmap::Build(uint32_t width, uint32_t height, const OH_Drawing_BitmapFormat &format)
 {

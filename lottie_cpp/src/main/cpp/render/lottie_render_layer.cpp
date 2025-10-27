@@ -563,6 +563,8 @@ std::shared_ptr<drawing::DrawFilter> LottieRenderLayer::HandStrokeEffect(std::sh
 
 void LottieRenderLayer::PrintRenderInfo()
 {
+#if RELEASE_MODE
+#else
     DRAWING_LOGD("Lottie RenderInfo::Number of Render Path:%{public}zd", lottieRenderNode_->renderInfo_.path);
     DRAWING_LOGD("Lottie RenderInfo::Number of Render Text:%{public}zd", lottieRenderNode_->renderInfo_.text);
     DRAWING_LOGD("Lottie RenderInfo::Number of Render Image:%{public}zd", lottieRenderNode_->renderInfo_.image);
@@ -574,6 +576,7 @@ void LottieRenderLayer::PrintRenderInfo()
     DRAWING_LOGD("Lottie RenderInfo::Number of Render TintEff:%{public}zd", lottieRenderNode_->renderInfo_.tintEff);
     DRAWING_LOGD("Lottie RenderInfo::Number of Render FillEff:%{public}zd", lottieRenderNode_->renderInfo_.fillEff);
     DRAWING_LOGD("Lottie RenderInfo::Number of Render BlurEff:%{public}zd", lottieRenderNode_->renderInfo_.blurEff);
+#endif
     lottieRenderNode_->ClearRenderInfo();
 }
 } // namespace LottieTurbo

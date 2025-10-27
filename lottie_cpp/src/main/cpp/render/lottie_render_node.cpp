@@ -27,18 +27,17 @@
 #include "matrix.h"
 #include "path.h"
 #include "pen.h"
-#include "point.h"
 #include "rect.h"
 #include "rlottiecommon.h"
 #include "shader_effect.h"
 #include "text_blob.h"
 #include "text_typography.h"
-#include <bits/alltypes.h>
+#include <deviceinfo.h>
 #include <native_drawing/drawing_canvas.h>
 #include <native_drawing/drawing_color_filter.h>
 #include <native_drawing/drawing_text_typography.h>
 #include <native_drawing/drawing_sampling_options.h>
-
+#include "common/number_constant.h"
 namespace LottieTurbo {
 
 LottieRenderNode::LottieRenderNode()
@@ -1510,11 +1509,15 @@ void LottieRenderNode::ProcessImageNode(std::shared_ptr<drawing::Canvas> rawCanv
                       node->mImageInfo.mMatrix.m12, node->mImageInfo.mMatrix.m22, node->mImageInfo.mMatrix.m32,
                       node->mImageInfo.mMatrix.m13, node->mImageInfo.mMatrix.m23, node->mImageInfo.mMatrix.m33});
     rawCanvas->ConcatMatrix(matrix.get());
-    OH_Drawing_Rect *imageRect = OH_Drawing_RectCreate(0, 0, node->mImageInfo.width, node->mImageInfo.height);
-    OH_Drawing_SamplingOptions *samplingOptions = OH_Drawing_SamplingOptionsCreate(
-        OH_Drawing_FilterMode::FILTER_MODE_LINEAR, OH_Drawing_MipmapMode::MIPMAP_MODE_NEAREST);
-    rawCanvas->DrawBitmapRect(bitmap.get(), imageRect, imageRect, samplingOptions);
-    OH_Drawing_RectDestroy(imageRect);
+    if (OH_GetSdkApiVersion() >= NUM_GPUAPI) {
+        OH_Drawing_Rect *imageRect = OH_Drawing_RectCreate(0, 0, node->mImageInfo.width, node->mImageInfo.height);
+        OH_Drawing_SamplingOptions *samplingOptions = OH_Drawing_SamplingOptionsCreate(
+            OH_Drawing_FilterMode::FILTER_MODE_LINEAR, OH_Drawing_MipmapMode::MIPMAP_MODE_NEAREST);
+        rawCanvas->DrawBitmapRect(bitmap.get(), imageRect, imageRect, samplingOptions);
+        OH_Drawing_RectDestroy(imageRect);
+    } else {
+        rawCanvas->DrawBitmap(bitmap.get(), 0, 0);
+    }
     rawCanvas->Restore();
 }
 
