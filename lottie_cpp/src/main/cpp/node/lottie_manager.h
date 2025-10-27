@@ -26,6 +26,8 @@
 #include <arkui/native_type.h>
 #include <map>
 #include <string>
+#include <arkui/native_interface.h>
+
 namespace LottieTurbo {
 
 class LottieManager {
@@ -85,8 +87,11 @@ public:
             auto trigger = new LottieHandler::TriggerData;
             trigger->func =
                 std::bind(func, it->second->lottieHandler->lottieListener_.get(), LottieEventType::ON_DOM_LOADED);
-
             it->second->lottieHandler->safeFunc_(trigger);
+        }
+        auto listening = it->second->lottieHandler->clottieListener_;
+        if (listening != nullptr && listening->dOMLoaded != nullptr) {
+            it->second->lottieHandler->clottieListener_->dOMLoaded();
         }
         return true;
     }
@@ -117,6 +122,10 @@ public:
         // 组件销毁回调
         if (it->second->lottieHandler->lottieListener_) {
             it->second->lottieHandler->lottieListener_->TriggerEvent(LottieEventType::ON_DESTROY);
+        }
+        auto listening = it->second->lottieHandler->clottieListener_;
+        if (listening != nullptr && listening->destroy != nullptr) {
+            it->second->lottieHandler->clottieListener_->destroy();
         }
         contentHandleMap_.erase(id);
     }
