@@ -143,14 +143,10 @@ void LottieXcomponentNode::ScheduleRenderTask(float absoluteFrameToPlay, int64_t
         auto lotLayerNode = handler->dataManager_->player->renderTree(
                                 ab, position.width, position.height, position.keepAspectRatio);
         render->RenderTree(handler->GetLottieId(), lotLayerNode, (LottieTurbo::CalculatePosition *)&position);
-        
-        
-        // 获取当前时间点
-        auto now = std::chrono::system_clock::now();
-        // 转换为Unix时间戳（秒）
-        auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch());
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[第一帧渲染完成]-[结束]-times = %{public}lld", seconds.count());
 
+        //获取当前时间点，转换为Unix时间戳（秒）
+        auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[第一帧渲染完成]-[结束]-times = %{public}lld", seconds.count());
 
         auto func = [](LottieListener *listener, LottieEventType type) {
             if (listener) {
@@ -165,10 +161,9 @@ void LottieXcomponentNode::ScheduleRenderTask(float absoluteFrameToPlay, int64_t
 
 void LottieXcomponentNode::RenderAndAdvanceFrame()
 {
-    // 获取当前时间点
-    auto now = std::chrono::system_clock::now();
-    // 转换为Unix时间戳（秒）
-    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch());
+
+    //获取当前时间点，转换为Unix时间戳（秒）
+    auto seconds = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch());
     OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[性能数据]", "[性能数据]-----[开始渲染第一帧]-[开始]-times = %{public}lld", seconds.count());
 
     if (firstFrame_) {

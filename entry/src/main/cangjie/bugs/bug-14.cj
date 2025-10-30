@@ -23,7 +23,7 @@ class bug14 {
     private var animateName: String = "Test_Lottie_07"
     var controller: LottieController = LottieController()
     //@State var animationData: String = ""
-    var animationData: String = #"{"v":"5.5.2","fr":60,"ip":0,"op":60,"w":512,"h":512,"ddd":0,"assets":[{"id":"Aa19853e5c3b98a7b8dde147916d26f78","h":114,"w":114,"u":"","p":"https://raw.gitcode.com/openharmony-sig/lottie_turbo/blobs/205ad8b5a8a42e8762fbe4899b8e5e31ce822b8b/startIcon.png","e":1}],"layers":[{"ddd":0,"ty":2,"sr":1,"ks":{"a":{"k":[0,0],"a":0},"p":{"k":[{"t":0,"s":[0,0,0],"i":{"x":[0.75],"y":[0.75]},"o":{"x":[0.25],"y":[0.25]}},{"t":60,"s":[400,400],"i":{"x":[0.75],"y":[0.75]},"o":{"x":[0.25],"y":[0.25]}}],"a":1},"s":{"k":[100,100],"a":0},"r":{"k":0,"a":0},"o":{"k":100,"a":0},"sk":{"k":0,"a":0},"sa":{"k":0,"a":0}},"ao":0,"ip":0,"op":60,"st":0,"bm":0,"ind":0,"refId":"Aa19853e5c3b98a7b8dde147916d26f78"}]}"#
+    //var animationData: String = #"{"v":"5.5.2","fr":60,"ip":0,"op":60,"w":512,"h":512,"ddd":0,"assets":[{"id":"Aa19853e5c3b98a7b8dde147916d26f78","h":114,"w":114,"u":"","p":"https://raw.gitcode.com/openharmony-sig/lottie_turbo/blobs/205ad8b5a8a42e8762fbe4899b8e5e31ce822b8b/startIcon.png","e":1}],"layers":[{"ddd":0,"ty":2,"sr":1,"ks":{"a":{"k":[0,0],"a":0},"p":{"k":[{"t":0,"s":[0,0,0],"i":{"x":[0.75],"y":[0.75]},"o":{"x":[0.25],"y":[0.25]}},{"t":60,"s":[400,400],"i":{"x":[0.75],"y":[0.75]},"o":{"x":[0.25],"y":[0.25]}}],"a":1},"s":{"k":[100,100],"a":0},"r":{"k":0,"a":0},"o":{"k":100,"a":0},"sk":{"k":0,"a":0},"sa":{"k":0,"a":0}},"ao":0,"ip":0,"op":60,"st":0,"bm":0,"ind":0,"refId":"Aa19853e5c3b98a7b8dde147916d26f78"}]}"#
 
     //protected func aboutToAppear():Unit{
     //     this.controller.destroy()
@@ -86,7 +86,7 @@ class bug14 {
         //let buffer: Array<UInt8> = loadPath("tupian/data.json", globalAbilityContext)
         //this.animationData = String.fromUtf8(buffer)
         //Hilog.error(0, "lipei", "begin---------------this.animationData.size = ${this.animationData.size}")
-        Hilog.error(0, "[性能数据]", "[性能数据]-----[牛头]-[begin]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
+        Hilog.error(0, "[性能数据]", "[性能数据]-----[牛头666]-[begin]-times = ${SystemDateTime.getCurrentTime(isNano: true)}")
     }
 
     protected func aboutToDisappear(): Unit {

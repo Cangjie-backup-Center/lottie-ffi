@@ -78,6 +78,7 @@ public class LottieController <: XComponentController {
     // Binding with C code, the object pointer returned by C code.
     private var ptr: Int64 = 0
 
+    //TODO:lipei---------------------[20251029]-[屏蔽 @ohos.animator 测试数据]------------------------
     private var animator: LottieAnimator
 
     public init() {
@@ -89,6 +90,7 @@ public class LottieController <: XComponentController {
                 this.ptr = native
             }
         }
+        //TODO:lipei---------------------[20251029]-[屏蔽 @ohos.animator 测试数据]------------------------
         this.animator = LottieAnimator()
     }
 
@@ -111,7 +113,9 @@ public class LottieController <: XComponentController {
     }
 
     public func getAnimatorPtr(): Int64 {
+        //TODO:lipei---------------------[20251029]-[屏蔽 @ohos.animator 测试数据]------------------------
         return this.animator.ptr
+        //return 0
     }
 
 
