@@ -80,7 +80,7 @@ target_link_libraries(lottie_cpp PUBLIC libace_napi.z.so
                                      boundscheck
                                      )
 
-add_compile_definitions(LOTTIE_LOGGING_SUPPORT)
+#add_compile_definitions(LOTTIE_LOGGING_SUPPORT)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     target_compile_definitions(lottie_cpp PUBLIC RELEASE_MODE=1)

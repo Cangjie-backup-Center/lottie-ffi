@@ -37,13 +37,13 @@ class bug34 {
                             LottieView(config: AnimationConfig(
                                 lottieId: this.animateName,
                                 //path: "/data/storage/el1/bundle/entry/resources/resfile/本地图片.json",
-                                //path: "/data/storage/el1/bundle/entry/resources/resfile/data.json",
+                                path: "/data/storage/el1/bundle/entry/resources/resfile/data.json",
                                 //TODO：所有附件资源都打成zip压缩包，放到entry/resources/新建包下
                                 //path: "/data/storage/el1/bundle/entry/resources/resfile/ceshi.zip",
                                 //path: "/data/storage/el1/bundle/entry/resources/resfile/animation.json",
                                 //path: "https://raw.gitcode.com/lipeifsxz/testlottie/blobs/c4e5941d0ca9cb4f38725e9a4a07ca649c74b136/%E6%95%B0%E6%8D%AE.json",
                                 //path: "https://raw.gitcode.com/lipeifsxz/testlottie/blobs/b56347d8709062261ca631e77e5b890f1c8f3b51/%E6%95%B0%E6%8D%AE.zip",//可达的网络链接,json含图片资源
-                                path: "/data/storage/el1/bundle/entry/resources/resfile/1_e5e4d937.zip",
+                                //path: "/data/storage/el1/bundle/entry/resources/resfile/1_e5e4d937.zip",
                                 //path: "https://assets7.lottiefiles.com/packages/lf20_sF7uci.json",
                                 //path: "/data/storage/el1/bundle/entry/resources/resfile/banner.json",
                                 //path: "/data/storage/el1/bundle/entry/resources/resfile/navidad.json",
