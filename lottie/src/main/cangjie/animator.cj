@@ -107,8 +107,6 @@ public class LottieAnimator {
             value: Float64  =>
                 resume()
         }
-        let callBackGet = backAnimator.onFrame
-        callBackGet(666.0)
 
         this._animator = backAnimator
     }
