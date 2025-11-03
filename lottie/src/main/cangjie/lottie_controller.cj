@@ -73,8 +73,6 @@ public class LottieController <: XComponentController {
 
     var isNull: Bool = true
 
-    private var mt = Mutex()
-
     // Binding with C code, the object pointer returned by C code.
     private var ptr: Int64 = 0
 
